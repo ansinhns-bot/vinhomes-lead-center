@@ -5,7 +5,7 @@ window.SITE_CONFIG = {
   phoneTel: '0865585389',
   zaloUrl: 'https://zalo.me/0865585389',
   supabaseUrl: 'https://supabase.co',
-  supabaseAnonKey: 'sb_publishable_4RjQqTo27sBRTKmOk54BtQ_YUqlQXr0',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0bHVqcmxkZ296d2NnZXR6bHpzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwODg5MDYsImV4cCI6MjExMTY2NDkwNn0.yqpN2Pf2bslYuNbWwCC4msQdW-UxvRUYS-ITC-q8dTo',
   leadEndpoint: 'https://supabase.co/functions/v1/lead-intake',
   turnstileSiteKey: '', // tùy chọn; cấu hình đồng thời secret ở Edge Function
   projects: [
