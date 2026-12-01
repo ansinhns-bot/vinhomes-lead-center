@@ -4,9 +4,9 @@ window.SITE_CONFIG = {
   phoneDisplay: '0865 585 389',
   phoneTel: '0865585389',
   zaloUrl: 'https://zalo.me/0865585389',
-  supabaseUrl: 'https://supabase.co' 
-  supabaseAnonKey: 'sb_publishable_4RjQqTo27sBRTKmOk54BtQ_YUqlQXr0', – không dùng service_role
-  leadEndpoint: 'https://supabase.co/functions/v1/lead-intake', ví dụ https://PROJECT.supabase.co/functions/v1/lead-intake
+  supabaseUrl: 'https://supabase.co',
+  supabaseAnonKey: 'sb_publishable_4RjQqTo27sBRTKmOk54BtQ_YUqlQXr0',
+  leadEndpoint: 'https://supabase.co/functions/v1/lead-intake',
   turnstileSiteKey: '', // tùy chọn; cấu hình đồng thời secret ở Edge Function
   projects: [
     { slug:'ha-long-xanh', name:'Vinhomes Hạ Long Xanh', place:'Quảng Ninh', label:'ĐÔ THỊ BIỂN', desc:'Tìm hiểu quy hoạch, loại hình sản phẩm, thông tin giá và phương án tài chính theo từng nhu cầu.', image:'', alt:'Ảnh phối cảnh chính thức Vinhomes Hạ Long Xanh', priority:'Ưu tiên tư vấn' },
