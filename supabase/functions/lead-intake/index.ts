@@ -1,0 +1,58 @@
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { corsHeaders } from '../_shared/cors.ts';
+
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
+  status, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+});
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  if (req.method !== 'POST') return json({ ok: false, message: 'Method not allowed' }, 405);
+  try {
+    const body = await req.json();
+    const name = String(body.name ?? '').trim();
+    const phone = String(body.phone ?? '').trim();
+    const project = String(body.project ?? '').trim();
+    const consent = body.consent === true || body.consent === 'on';
+    const allowedProjects = ['Vinhomes Hạ Long Xanh','Vinhomes Hải Vân Bay','Vinhomes King Park','Vinhomes Global Gate','Chưa xác định'];
+    if (name.length < 2 || name.length > 100 || !/^[0-9+ .()\-]{9,16}$/.test(phone) || !allowedProjects.includes(project) || !consent) {
+      return json({ ok: false, message: 'Vui lòng kiểm tra lại thông tin bắt buộc.' }, 400);
+    }
+    // Nếu bật Cloudflare Turnstile, yêu cầu token và xác minh phía máy chủ.
+    const turnstileSecret = Deno.env.get('TURNSTILE_SECRET');
+    if (turnstileSecret) {
+      const token = String(body.turnstileToken ?? '');
+      if (!token) return json({ ok: false, message: 'Vui lòng xác minh bảo mật.' }, 400);
+      const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ secret: turnstileSecret, response: token })
+      });
+      const result = await verify.json();
+      if (!result.success) return json({ ok: false, message: 'Xác minh bảo mật chưa thành công.' }, 400);
+    }
+    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const row = {
+      name, phone, project, consent: true,
+      budget: String(body.budget ?? '').slice(0, 80), purpose: String(body.purpose ?? '').slice(0, 100),
+      message: String(body.message ?? '').slice(0, 1000), source: String(body.source ?? 'direct').slice(0, 100),
+      medium: String(body.medium ?? '').slice(0, 100), campaign: String(body.campaign ?? '').slice(0, 150),
+      landing_page: String(body.landing_page ?? '').slice(0, 1000), referrer: String(body.referrer ?? '').slice(0, 1000)
+    };
+    const { data, error } = await supabase.from('leads').insert(row).select('id,created_at').single();
+    if (error) throw error;
+
+    // Đồng bộ Google Sheets theo kiểu server-to-server; lỗi Sheets không làm mất lead trong CRM.
+    const sheetUrl = Deno.env.get('GOOGLE_SHEETS_WEBHOOK_URL');
+    let sheetSynced = false;
+    if (sheetUrl) {
+      try {
+        const sheetResp = await fetch(sheetUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...row, id: data.id, created_at: data.created_at }) });
+        sheetSynced = sheetResp.ok;
+      } catch (e) { console.error('Sheets sync failed', e); }
+    }
+    return json({ ok: true, id: data.id, sheetSynced });
+  } catch (error) {
+    console.error(error);
+    return json({ ok: false, message: 'Hệ thống chưa xử lý được yêu cầu. Vui lòng gọi trực tiếp.' }, 500);
+  }
+});

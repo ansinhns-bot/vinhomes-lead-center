@@ -1,0 +1,17 @@
+/* Chỉnh các thông tin liên hệ và tích hợp tại đây. Không đặt service_role key trong frontend. */
+window.SITE_CONFIG = {
+  brand: 'Nguyễn Tuấn Sinh',
+  phoneDisplay: '0865 585 389',
+  phoneTel: '0865585389',
+  zaloUrl: 'https://zalo.me/0865585389',
+  supabaseUrl: '', // Supabase project URL – dùng cho CRM đăng nhập
+  supabaseAnonKey: '', // Supabase publishable/anon key – không dùng service_role
+  leadEndpoint: '', // URL Supabase Edge Function sau khi deploy, ví dụ https://PROJECT.supabase.co/functions/v1/lead-intake
+  turnstileSiteKey: '', // tùy chọn; cấu hình đồng thời secret ở Edge Function
+  projects: [
+    { slug:'ha-long-xanh', name:'Vinhomes Hạ Long Xanh', place:'Quảng Ninh', label:'ĐÔ THỊ BIỂN', desc:'Tìm hiểu quy hoạch, loại hình sản phẩm, thông tin giá và phương án tài chính theo từng nhu cầu.', image:'', alt:'Ảnh phối cảnh chính thức Vinhomes Hạ Long Xanh', priority:'Ưu tiên tư vấn' },
+    { slug:'hai-van-bay', name:'Vinhomes Hải Vân Bay', place:'Đà Nẵng', label:'BẤT ĐỘNG SẢN BIỂN', desc:'Tìm hiểu vị trí, phân khu, sản phẩm và các điều kiện giao dịch cần xác minh.', image:'', alt:'Ảnh phối cảnh chính thức Vinhomes Hải Vân Bay', priority:'Danh mục tư vấn' },
+    { slug:'king-park', name:'Vinhomes King Park', place:'Bắc Ninh', label:'ĐÔ THỊ', desc:'Tra cứu thông tin dự án, loại hình sản phẩm và nhu cầu an cư hoặc đầu tư.', image:'', alt:'Ảnh phối cảnh chính thức Vinhomes King Park', priority:'Danh mục tư vấn' },
+    { slug:'global-gate', name:'Vinhomes Global Gate', place:'Hà Nội', label:'ĐÔ THỊ CAO CẤP', desc:'Tìm hiểu sản phẩm, vị trí, thông tin quy hoạch và bài toán vốn.', image:'', alt:'Ảnh phối cảnh chính thức Vinhomes Global Gate', priority:'Danh mục tư vấn' }
+  ]
+};
