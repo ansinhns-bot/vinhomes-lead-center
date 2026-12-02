@@ -1,34 +1,34 @@
-/* Chỉnh các thông tin liên hệ và tích hợp tại đây. Không đặt service_role key trong frontend. */
 window.SITE_CONFIG = {
-  brand: 'Nguyễn Tuấn Sinh',
+  brandName: 'NGUYỄN TUẤN SINH',
   phoneDisplay: '0865 585 389',
-  phoneTel: '0865585389',
-  zaloUrl: 'https://zalo.me/0865585389',
+  phoneHref: 'tel:0865585389',
+  zaloHref: 'https://zalo.me',
   supabaseUrl: 'https://ltlujrldgozwcgetzlzs.supabase.co',
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0bHVqcmxkZ296d2NnZXR6bHpzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwODg5MDYsImV4cCI6MjExMTY2NDkwNn0.yqpN2Pf2bslYuNbWwCC4msQdW-UxvRUYS-ITC-q8dTo',
   leadEndpoint: 'https://ltlujrldgozwcgetzlzs.supabase.co/functions/v1/lead-intake',
-      turnstileSiteKey: '',
+  turnstileSiteKey: '',
   projects: [
     {
       slug: 'ha-long-xanh',
-      name: 'Vinhomes Hạ Long Xanh',
+      name: 'Vinhomes Global Gate Hạ Long',
       place: 'Quảng Ninh',
-      label: 'ĐÔ THỊ BIỂN',
-      desc: 'Siêu đô thị phức hợp nghỉ dưỡng và sinh thái ven vịnh Hạ Long quy mô bậc nhất miền Bắc.',
+      label: 'ĐÔ THỊ DI SẢN ESG++',
+      desc: 'Thành phố kỳ quan kết nối toàn cầu quy mô >6.220 ha bên vịnh di sản Hạ Long – chuẩn sống ESG++ với 9 phân khu vịnh biển & đảo sinh thái, 212,7 km bờ biển cát trắng.',
       image: 'assets/images/ha-long-xanh.jpg',
-      alt: 'Ảnh phối cảnh chính thức Vinhomes Hạ Long Xanh',
+      alt: 'Ảnh phối cảnh chính thức Vinhomes Global Gate Hạ Long',
       priority: 'Ưu tiên tư vấn',
       specs: [
-        ['Vị trí', 'Thị xã Quảng Yên & TP. Hạ Long, tỉnh Quảng Ninh'],
-        ['Quy mô dự kiến', 'Khoảng 4.109 ha (Đô thị phức hợp đa chức năng)'],
-        ['Dòng sản phẩm chính', 'Biệt thự đơn lập, song lập, liền kề, shophouse thương mại'],
-        ['Tiện ích trọng điểm', 'Bến du thuyền, sân golf, công viên chủ đề VinWonders, biển hồ'],
-        ['Trạng thái hiện tại', 'Đang cập nhật quy hoạch chi tiết & lộ trình triển khai']
+        ['Tên thương mại & CĐT', 'Vinhomes Global Gate Hạ Long (Hạ Long Xanh) – Liên danh Vingroup & Vinhomes'],
+        ['Quy mô toàn khu', '>6.220 ha • ~2.500 ha cây xanh, mặt nước & rừng ngập mặn • 212,7 km mặt nước phủ cát trắng Nha Trang'],
+        ['9 Phân khu Vịnh & Đảo', 'Vịnh Thiên Đường (935 ha), Đảo Kỳ Quan, Vịnh Lễ Hội, Đảo Pha Lê, Đảo New Horizon, Đảo Kim Cương, Vịnh Năng Lượng Xanh, Đảo Thượng Lưu Xanh, Đảo Tinh Hoa Thể Thao'],
+        ['Sản phẩm thấp tầng mở bán', 'Liền kề (50–108 m² đất), Biệt thự song lập (162–209 m²), Biệt thự đơn lập (279–575 m²) tại PK Thiên Đường Nhiệt Đới 1 & Vịnh Bình Minh 1'],
+        ['Khoảng giá tham khảo (VAT+KPBT)', 'Liền kề 60–70 m²: từ ~6,25 – 7,83 tỷ (quỹ giãn xây) • Liền kề gần biển xây luôn: từ ~9,56 tỷ'],
+        ['Chính sách bán hàng & Vay', 'Chiết khấu thanh toán sớm 13%/năm; ưu đãi Về ở sớm 10% (quỹ xây luôn); dùng Voucher lên đến 30% giá trị nhà; HTLS vay tới 70% (18–60 tháng)'],
+        ['Kỳ quan & Hệ sinh thái >50 tiện ích', 'Quần thể 12 sân Golf 950 ha & Học viện PGA, VinWonders 81 ha, Biển Lagoon 680 ha, Vincom Mega Mall 73 ha, Tháp Wonder Tower 45 tầng, Bệnh viện Vinmec 14 ha']
       ],
-      highlights: 'Hưởng lợi trực tiếp từ cao tốc Hạ Long – Hải Phòng, cầu Bạch Đằng và định hướng phát triển đô thị biển chuẩn quốc tế.'
+      highlights: 'Siêu đô thị biển lớn bậc nhất miền Bắc kết nối trực tiếp ga đường sắt tốc độ cao, cao tốc Hạ Long – Hải Phòng và vịnh Hạ Long. Quỹ căn giãn xây tới D+600/D+720 ngày giúp nhà đầu tư nắm giữ tài sản biển với suất đầu tư ban đầu chỉ từ ~6,25 tỷ đồng.'
     },
     {
-          {
       slug: 'hai-van-bay',
       name: 'Vinhomes Hải Vân Bay',
       place: 'Đà Nẵng',
@@ -50,41 +50,46 @@ window.SITE_CONFIG = {
       ],
       highlights: 'Sở hữu địa thế vịnh biển biệt lập kết nối trực tiếp Cảng Liên Chiểu, hầm Hải Vân và trục cao tốc Bắc – Nam. Chính sách giãn xây 18–24 tháng giúp tối ưu dòng tiền giai đoạn đầu với vốn tự có chỉ từ 15%–25% giá trị đất & thương mại.'
     },
-
+    {
       slug: 'king-park',
       name: 'Vinhomes King Park',
       place: 'Bắc Ninh',
-      label: 'ĐÔ THỊ',
-      desc: 'Khu đô thị sinh thái hiện đại tại thủ phủ công nghiệp Bắc Ninh, đáp ứng chuẩn sống chuyên gia.',
+      label: 'ĐÔ THỊ DI SẢN',
+      desc: 'Đại đô thị sinh thái quy mô ~268,8 ha ven sông Cầu tại Kinh Bắc, Bắc Ninh – hợp tác phát triển bởi Vingroup & MIK Group, mật độ cây xanh mặt nước lên tới ~48%.',
       image: 'assets/images/king-park.jpg',
       alt: 'Ảnh phối cảnh chính thức Vinhomes King Park',
-      priority: 'Danh mục tư vấn',
+      priority: 'Ưu tiên tư vấn',
       specs: [
-        ['Vị trí', 'Tỉnh Bắc Ninh (Kết nối trục Vành đai 4 vùng Thủ đô)'],
-        ['Loại hình phát triển', 'Khu đô thị đồng bộ tiện ích, cảnh quan & thương mại'],
-        ['Dòng sản phẩm chính', 'Nhà liền kề, shophouse kinh doanh, biệt thự sinh thái'],
-        ['Hệ sinh thái tiện ích', 'Trường học Vinschool, phòng khám Vinmec, công viên trung tâm'],
-        ['Trạng thái hiện tại', 'Đang cập nhật thông số phân khu & quỹ căn dự kiến']
+        ['Chủ đầu tư & Đối tác', 'Tập đoàn Vingroup – Công ty CP • Đối tác chiến lược: MIK Group Việt Nam'],
+        ['Vị trí & Kết nối', 'Kinh Bắc, Bắc Ninh (10 phút tới trung tâm TP. Bắc Ninh, 20 phút tới KCN Yên Phong/Quế Võ, 30 phút tới sân bay Nội Bài & Gia Bình)'],
+        ['Quy mô & Mật độ', '~268,8 ha • Tổng vốn đầu tư ~41.270 tỷ đồng • Mật độ đất ở ~18,5% • Cây xanh & mặt nước ~48% (101,69 ha cây xanh, 27,26 ha mặt nước)'],
+        ['Tổng sản phẩm & Pháp lý', '4.222 căn thấp tầng (Liền kề, Shophouse, Biệt thự song lập & đơn lập) • Pháp lý: Sở hữu lâu dài'],
+        ['7 Phân khu & 4 Đại lộ', 'Thời Đại, Hưng Thịnh, Vinh Hoa, Phú Quý, Lam Viên, Văn Hiến, Cát Tường • Trục Đại lộ Di Sản 40m, Thịnh Vượng 35m, Tinh Hoa 32m, Lam Viên 32m'],
+        ['Cơ cấu mở bán giai đoạn đầu', 'PK Thời Đại (535 căn: Liền kề 60–120m², Shophouse 58,5–149,4m²) & PK Hưng Thịnh (675 căn: Liền kề, Shophouse, Song lập 184,9–304m², Đơn lập 345,5m²)'],
+        ['Hệ tiện ích All-in-one', 'Sân Golf quốc tế 90 ha (vận hành bởi Vinpearl Golf), Công viên nước Thủy Viên, Vinschool liên cấp & mầm non, Phòng khám Vinmec, 20 vườn chủ đề']
       ],
-      highlights: 'Tâm điểm thu hút nguồn cầu ở thực và cho thuê cao cấp từ đội ngũ chuyên gia, kỹ sư tại các khu công nghiệp lớn Bắc Ninh.'
+      highlights: 'Tọa lạc tại tâm điểm phát triển công nghiệp và hạ tầng vùng Thủ đô (Vành đai 4, cao tốc Hà Nội – Bắc Giang, sân bay quốc tế Gia Bình). Quỹ căn thấp tầng sở hữu lâu dài hiếm hoi ôm trọn sân golf 90 ha và dòng sông Cầu lịch sử.'
     },
     {
-      slug: 'global-gate',
+      slug: 'pho-hien',
       name: 'Vinhomes Phố Hiến',
       place: 'Hưng Yên',
-      label: 'ĐÔ THỊ SINH THÁI',
-      desc: 'Đô thị sinh thái văn hóa mới tại vùng đất Phố Hiến, mở rộng không gian phát triển phía Đông Nam Hà Nội.',
+      label: 'ĐÔ THỊ THƯƠNG MẠI',
+      desc: 'Tổ hợp đô thị quy mô 31,1 ha tại TP. Hưng Yên gồm phân khu thương mại thấp tầng Thịnh Vượng (303 căn liền kề) và khu cao tầng Hạnh Phúc, tiếp giáp trục ĐCT Hưng Yên – Thái Bình.',
       image: 'assets/images/Pho-Hien.jpg',
-      alt: 'Ảnh phối cảnh chính thức Vinhomes Phố Hiến',
-      priority: 'Danh mục tư vấn',
+      alt: 'Ảnh phối cảnh chính thức Vinhomes Phố Hiến - Happy Home Phố Hiến',
+      priority: 'Ưu tiên tư vấn',
       specs: [
-        ['Vị trí', 'TP. Hưng Yên, tỉnh Hưng Yên'],
-        ['Định hướng phát triển', 'Đô thị sinh thái, thương mại dịch vụ và không gian ở chuẩn Vinhomes'],
-        ['Dòng sản phẩm chính', 'Biệt thự, nhà liền kề, nhà phố thương mại (shophouse)'],
-        ['Kết nối giao thông', 'Kết nối thuận tiện tới Hà Nội qua trục cao tốc & các tuyến vành đai'],
-        ['Trạng thái hiện tại', 'Đang cập nhật thông tin quy hoạch & mặt bằng chi tiết']
+        ['Tên dự án & CĐT', 'Happy Home Phố Hiến (Phố Hiến Heritage Collection) – Công ty CP Vinhomes'],
+        ['Vị trí kết nối', 'Phố Hiến, Hưng Yên (Mặt đường ĐCT Hưng Yên – Thái Bình 80,5m, Đại lộ Thương Cảng 34m & Đường Thành Phố 47m)'],
+        ['Tổng quy mô toàn khu', '311.226,9 m² (~31,1 ha) • Mật độ xây dựng toàn khu 26,5%'],
+        ['Phân khu thấp tầng Thịnh Vượng', '303 căn liền kề thương mại (quy mô 24.920,28 m²) • Tiêu chuẩn bàn giao thô'],
+        ['Diện tích & Khoảng giá tham khảo', 'Liền kề 70 m² – 144 m² đất (DTXD 232,7 – 447,6 m²) • Giá Full VAT+KPBT từ ~7,15 – 16,92 tỷ (Giá TTS chỉ từ ~6,57 tỷ)'],
+        ['Chính sách thanh toán & Ưu đãi', 'Chiết khấu thanh toán sớm 7,5%; dùng Voucher lên đến 30% giá trị nhà; miễn phí dịch vụ 24 tháng; ưu đãi VinClub tới 0,9%'],
+        ['Hỗ trợ lãi suất & Ký quỹ', 'Ký quỹ 300 triệu/căn; HTLS vay tới 70% giá trị BĐS (18–60 tháng); dự kiến ký HĐMB tháng 12/2026'],
+        ['Hệ tiện ích đồng bộ', 'Tổ hợp thương mại, văn phòng, trường liên cấp & mầm non, trạm y tế, công viên hồ cảnh quan, sân pickleball & thể thao']
       ],
-      highlights: 'Đón đầu hạ tầng giao thông kết nối vùng Đồng bằng sông Hồng với mức giá khởi điểm giàu dư địa tăng trưởng.'
+      highlights: 'Quỹ căn thấp tầng hữu hạn chỉ 303 căn liền kề đón trọn dòng cư dân của 25 tòa căn hộ Hạnh Phúc (4.400 căn) và trục đại lộ giao thương 34m–80,5m. Thanh toán sớm giảm ngay 7,5% giúp đơn giá vốn sở hữu nhà phố Vinhomes tại trung tâm Hưng Yên cực kỳ cạnh tranh.'
     }
   ]
 };
