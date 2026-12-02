@@ -8,6 +8,7 @@
   if (p.image) {
     const imgSrc = p.image.startsWith('http') || p.image.startsWith('../') ? p.image : '../' + p.image;
     const art = document.querySelector('#project-art');
+    art.style.cssText = 'padding:0;overflow:hidden;border:none;background:transparent;aspect-ratio:16/10;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,0.35);';
     art.innerHTML = `<img src="${imgSrc}" alt="${p.alt}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
   }
   const cta = document.querySelector('#project-cta');
