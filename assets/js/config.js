@@ -28,24 +28,29 @@ window.SITE_CONFIG = {
       highlights: 'Hưởng lợi trực tiếp từ cao tốc Hạ Long – Hải Phòng, cầu Bạch Đằng và định hướng phát triển đô thị biển chuẩn quốc tế.'
     },
     {
+          {
       slug: 'hai-van-bay',
       name: 'Vinhomes Hải Vân Bay',
       place: 'Đà Nẵng',
       label: 'BẤT ĐỘNG SẢN BIỂN',
-      desc: 'Tổ hợp đô thị nghỉ dưỡng ven vịnh dưới chân đèo Hải Vân với địa thế tựa sơn hướng hải.',
+      desc: 'Khu phức hợp du lịch và đô thị nghỉ dưỡng Làng Vân quy mô 512,2 ha dưới chân đèo Hải Vân – thế tựa sơn hướng hải độc bản tại Liên Chiểu, Đà Nẵng.',
       image: 'assets/images/hai-van-bay.jpg',
       alt: 'Ảnh phối cảnh chính thức Vinhomes Hải Vân Bay',
-      priority: 'Danh mục tư vấn',
+      priority: 'Ưu tiên tư vấn',
       specs: [
-        ['Vị trí', 'Phường Hòa Hiệp Bắc, Quận Liên Chiểu, TP. Đà Nẵng'],
-        ['Quy mô dự kiến', 'Khoảng 512 ha (Khu phức hợp du lịch & đô thị nghỉ dưỡng)'],
-        ['Dòng sản phẩm chính', 'Biệt thự biển, biệt thự đồi, shophouse thương mại dịch vụ'],
-        ['Kết nối hạ tầng', 'Liền kề Cảng Liên Chiểu, trục cao tốc La Sơn – Túy Loan'],
-        ['Trạng thái hiện tại', 'Đang theo dõi thông tin pháp lý & chính sách mở bán']
+        ['Tên pháp lý & CĐT', 'Khu phức hợp du lịch & đô thị nghỉ dưỡng Làng Vân – Công ty CP Vinpearl'],
+        ['Vị trí & Ranh giới', 'Phường Hòa Hiệp Bắc, Quận Liên Chiểu, TP. Đà Nẵng (Giáp biển, đèo Hải Vân & Quốc lộ 1A)'],
+        ['Quy mô điều chỉnh (1/500)', '512,2 ha (5.122.018,9 m²) • Quy mô dân số dự kiến ~19.000 người'],
+        ['4 Phân khu chức năng', 'Bạch Vân (Khu 1), Vịnh Mây (Khu 2), Đảo Ngọc (Khu 3), Tinh Vân (Khu 4)'],
+        ['Dòng sản phẩm thấp tầng', 'Liền kề (63–112,5 m² đất, 4 tầng), Biệt thự song lập (140 m² đất), Biệt thự đơn lập & nghỉ dưỡng'],
+        ['Khoảng giá tham khảo (VAT+KPBT)', 'Liền kề: từ ~5,64 – 24,5 tỷ • Song lập: từ ~10,98 tỷ (tùy phân khu & tiêu chuẩn bàn giao)'],
+        ['Tiêu chuẩn bàn giao', 'Đa dạng: Thô, Giãn xây (18T / 24T), hoặc Hoàn thiện 3 tầng kèm gói nội thất đồ rời & cam kết tiền thuê'],
+        ['Chính sách thanh toán & Vay', 'Chiết khấu 7,5% thanh toán sớm; HTLS vay tới 70%–80% giá trị QSDĐ & TM (18–60 tháng); ưu đãi VinClub tới 0,9%'],
+        ['Hệ sinh thái All-in-one', 'VinWonders Hải Vân, Vinmec Wellness Hub, Vinschool liên cấp, Bến du thuyền, Khoáng nóng Onsen, Công viên 77 ha']
       ],
-      highlights: 'Quỹ đất ven biển hiếm hoi tại cửa ngõ Tây Bắc Đà Nẵng, đón đầu làn sóng phát triển cảng biển và khu thương mại tự do.'
+      highlights: 'Sở hữu địa thế vịnh biển biệt lập kết nối trực tiếp Cảng Liên Chiểu, hầm Hải Vân và trục cao tốc Bắc – Nam. Chính sách giãn xây 18–24 tháng giúp tối ưu dòng tiền giai đoạn đầu với vốn tự có chỉ từ 15%–25% giá trị đất & thương mại.'
     },
-    {
+
       slug: 'king-park',
       name: 'Vinhomes King Park',
       place: 'Bắc Ninh',
