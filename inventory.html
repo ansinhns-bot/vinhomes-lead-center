@@ -239,208 +239,15 @@
   </div>
 
   <script>
-    // DỮ LIỆU ĐỒNG BỘ TRỰC TIẾP TỪ 3 BẢNG HÀNG THỰC TẾ
+    // DÁN LINK CSV GOOGLE SHEETS CỦA ANH VÀO GIỮA HAI DẤU NGOẶC KÉP DƯỚI ĐÂY:
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRMY1GNfKekV-jNApoy1jm7L5d7j7Qk7EcC-vwpoXC9aQNpQ4sKQ-Wv9SEVkYCdWQ/pub?output=csv";
+
+    // MẢNG DỮ LIỆU DỰ PHÒNG NẾU CHƯA DÁN LINK GOOGLE SHEETS
     let rawInventory = [
-      // 1. Phố Hiến Heritage Collection
-      {
-        duAn: "Phố Hiến Heritage",
-        phanKhu: "Quỹ Chung",
-        maCan: "TP-60",
-        tcbg: "Thô",
-        loaiHinh: "Liền kề",
-        dtDat: "144 m²",
-        dtxd: "427.8 m²",
-        huong: "Đang cập nhật",
-        giaFull: "16.92 Tỷ",
-        giaTTS: "15.55 Tỷ (Tiết kiệm 1.37 tỷ)",
-        giaVay: "17.44 Tỷ (Vay 18T HTLS)",
-        tienIch: "Suất ngoại giao trục chính, xây dựng 427.8m2 sàn rộng rãi.",
-        quy: "TTĐC"
-      },
-      {
-        duAn: "Phố Hiến Heritage",
-        phanKhu: "Quỹ Chung",
-        maCan: "TP-62",
-        tcbg: "Thô",
-        loaiHinh: "Liền kề",
-        dtDat: "135 m²",
-        dtxd: "447.6 m²",
-        huong: "Đang cập nhật",
-        giaFull: "16.03 Tỷ",
-        giaTTS: "14.73 Tỷ (Tiết kiệm 1.3 tỷ)",
-        giaVay: "16.51 Tỷ (Vay 18T HTLS)",
-        tienIch: "Diện tích sàn cực lớn 447.6m², thích hợp ở và làm văn phòng.",
-        quy: "TTĐC"
-      },
-      {
-        duAn: "Phố Hiến Heritage",
-        phanKhu: "Quỹ Chung",
-        maCan: "TC1-54",
-        tcbg: "Thô",
-        loaiHinh: "Liền kề",
-        dtDat: "112 m²",
-        dtxd: "259.5 m²",
-        huong: "Đang cập nhật",
-        giaFull: "9.31 Tỷ",
-        giaTTS: "8.55 Tỷ (Tiết kiệm 760 triệu)",
-        giaVay: "9.60 Tỷ (Vay 18T HTLS)",
-        tienIch: "Liền kề 112m² tài chính dưới 10 tỷ cực hiếm tại dự án.",
-        quy: "TTĐC"
-      },
-      {
-        duAn: "Phố Hiến Heritage",
-        phanKhu: "Quỹ Chung",
-        maCan: "TC3-36",
-        tcbg: "Thô",
-        loaiHinh: "Liền kề",
-        dtDat: "112 m²",
-        dtxd: "259.5 m²",
-        huong: "Đang cập nhật",
-        giaFull: "9.53 Tỷ",
-        giaTTS: "8.75 Tỷ (Tiết kiệm 780 triệu)",
-        giaVay: "9.83 Tỷ (Vay 18T HTLS)",
-        tienIch: "Khu dân cư hiện hữu, pháp lý ký quỹ vào tên trực tiếp.",
-        quy: "Ký Quỹ"
-      },
-
-      // 2. Vinhomes Hải Vân Bay
-      {
-        duAn: "Vinhomes Hải Vân Bay",
-        phanKhu: "Bạch Vân",
-        maCan: "VU-129",
-        tcbg: "Giãn xây 18T",
-        loaiHinh: "Liền kề",
-        dtDat: "63 m²",
-        dtxd: "188.3 m²",
-        huong: "Đông Bắc",
-        giaFull: "5.64 Tỷ",
-        giaTTS: "Vốn ban đầu ~1.1 Tỷ (20%)",
-        giaVay: "HĐMB trực tiếp",
-        tienIch: "Liền kề giá siêu tốt, chính sách giãn xây 18 tháng cực nhẹ vốn.",
-        quy: "HĐMB"
-      },
-      {
-        duAn: "Vinhomes Hải Vân Bay",
-        phanKhu: "Bạch Vân",
-        maCan: "VU1-150",
-        tcbg: "Giãn xây 18T",
-        loaiHinh: "Liền kề",
-        dtDat: "72 m²",
-        dtxd: "224.1 m²",
-        huong: "Tây Nam",
-        giaFull: "6.42 Tỷ",
-        giaTTS: "Vốn ban đầu ~1.28 Tỷ (20%)",
-        giaVay: "HĐMB trực tiếp",
-        tienIch: "Liền kề giá rẻ, mặt tiền rộng, thoáng mát.",
-        quy: "HĐMB"
-      },
-      {
-        duAn: "Vinhomes Hải Vân Bay",
-        phanKhu: "Bạch Vân",
-        maCan: "ĐLHV-208",
-        tcbg: "Thô",
-        loaiHinh: "Liền kề",
-        dtDat: "80 m²",
-        dtxd: "242.8 m²",
-        huong: "Tây Bắc",
-        giaFull: "8.71 Tỷ",
-        giaTTS: "Vốn ban đầu ~1.74 Tỷ (20%)",
-        giaVay: "HĐMB trực tiếp",
-        tienIch: "Nằm trên trục Đại Lộ Hải Vân 25m, gần Vịnh Mây kinh doanh sầm uất.",
-        quy: "HĐMB"
-      },
-      {
-        duAn: "Vinhomes Hải Vân Bay",
-        phanKhu: "Bạch Vân",
-        maCan: "VK7-73",
-        tcbg: "Giãn xây 18T",
-        loaiHinh: "Liền kề góc",
-        dtDat: "95 m²",
-        dtxd: "212.8 m²",
-        huong: "Bắc",
-        giaFull: "11.42 Tỷ",
-        giaTTS: "Vốn ban đầu ~2.28 Tỷ (20%)",
-        giaVay: "HĐMB trực tiếp",
-        tienIch: "Căn liền kề góc tuyệt đẹp, view trực diện Hồ Ngọc Trai.",
-        quy: "HĐMB"
-      },
-      {
-        duAn: "Vinhomes Hải Vân Bay",
-        phanKhu: "Bạch Vân",
-        maCan: "BV15-08",
-        tcbg: "Giãn xây 18T",
-        loaiHinh: "Song lập",
-        dtDat: "140 m²",
-        dtxd: "295.9 m²",
-        huong: "Bắc",
-        giaFull: "10.99 Tỷ",
-        giaTTS: "Vốn ban đầu ~2.2 Tỷ (20%)",
-        giaVay: "HĐMB trực tiếp",
-        tienIch: "Biệt thự song lập 140m² giá chỉ 10.99 tỷ, gần Suối Ngọc Thạch cảnh quan.",
-        quy: "HĐMB"
-      },
-      {
-        duAn: "Vinhomes Hải Vân Bay",
-        phanKhu: "Đảo Ngọc",
-        maCan: "SV5-06",
-        tcbg: "Giãn xây 18T",
-        loaiHinh: "Liền kề",
-        dtDat: "70 m²",
-        dtxd: "192.3 m²",
-        huong: "Tây Nam",
-        giaFull: "17.68 Tỷ",
-        giaTTS: "Vốn ban đầu ~3.5 Tỷ (20%)",
-        giaVay: "HĐMB trực tiếp",
-        tienIch: "Sát biển, gần công viên thế giới Bách Thảo 1.2ha.",
-        quy: "HĐMB"
-      },
-
-      // 3. Vinhomes Global Gate Hạ Long
-      {
-        duAn: "Hạ Long",
-        phanKhu: "Thiên Đường Nhiệt Đới 1",
-        maCan: "TĐ15-13",
-        tcbg: "Giãn xây",
-        loaiHinh: "Liền kề",
-        dtDat: "60 m²",
-        dtxd: "182.9 m²",
-        huong: "Tây",
-        giaFull: "6.25 Tỷ",
-        giaTTS: "CK 8 - 10% thanh toán sớm",
-        giaVay: "HTLS 0% ân hạn nợ gốc",
-        tienIch: "Gần công viên chủ đề, ngay cạnh làng ẩm thực 24/7.",
-        quy: "ĐỘC QUYỀN"
-      },
-      {
-        duAn: "Hạ Long",
-        phanKhu: "Thiên Đường Nhiệt Đới 1-2",
-        maCan: "TĐ56-30",
-        tcbg: "Giãn xây",
-        loaiHinh: "Liền kề",
-        dtDat: "70 m²",
-        dtxd: "237.7 m²",
-        huong: "Đông",
-        giaFull: "7.83 Tỷ",
-        giaTTS: "CK 8 - 10% thanh toán sớm",
-        giaVay: "HTLS 0% ân hạn nợ gốc",
-        tienIch: "Căn hướng Đông gần biển, sát công viên và bể bơi nổi.",
-        quy: "ĐỘC QUYỀN"
-      },
-      {
-        duAn: "Hạ Long",
-        phanKhu: "Vịnh Bình Minh 1",
-        maCan: "BM79-28",
-        tcbg: "Thô",
-        loaiHinh: "Liền kề",
-        dtDat: "60 m²",
-        dtxd: "183.1 m²",
-        huong: "Đông",
-        giaFull: "9.56 Tỷ",
-        giaTTS: "CK sâu khi thanh toán sớm",
-        giaVay: "Hỗ trợ gói vay tối đa",
-        tienIch: "Vị trí sát biển, đón gió Đông Nam mát mẻ quanh năm.",
-        quy: "ĐỘC QUYỀN"
-      }
+      { duAn: "Phố Hiến Heritage", phanKhu: "Quỹ Chung", maCan: "TP-60", tcbg: "Thô", loaiHinh: "Liền kề", dtDat: "144 m²", dtxd: "427.8 m²", huong: "Đang cập nhật", giaFull: "16.92 Tỷ", giaTTS: "15.55 Tỷ (Tiết kiệm 1.37 tỷ)", giaVay: "17.44 Tỷ (Vay 18T HTLS)", tienIch: "Suất ngoại giao trục chính, xây dựng 427.8m² sàn rộng rãi.", quy: "TTĐC" },
+      { duAn: "Phố Hiến Heritage", phanKhu: "Quỹ Chung", maCan: "TP-62", tcbg: "Thô", loaiHinh: "Liền kề", dtDat: "135 m²", dtxd: "447.6 m²", huong: "Đang cập nhật", giaFull: "16.03 Tỷ", giaTTS: "14.73 Tỷ (Tiết kiệm 1.3 tỷ)", giaVay: "16.51 Tỷ (Vay 18T HTLS)", tienIch: "Diện tích sàn cực lớn 447.6m², thích hợp ở và văn phòng.", quy: "TTĐC" },
+      { duAn: "Vinhomes Hải Vân Bay", phanKhu: "Bạch Vân", maCan: "VU-129", tcbg: "Giãn xây 18T", loaiHinh: "Liền kề", dtDat: "63 m²", dtxd: "188.3 m²", huong: "Đông Bắc", giaFull: "5.64 Tỷ", giaTTS: "Vốn ban đầu ~1.1 Tỷ (20%)", giaVay: "HĐMB trực tiếp", tienIch: "Liền kề giá siêu tốt, chính sách giãn xây 18 tháng cực nhẹ vốn.", quy: "HĐMB" },
+      { duAn: "Hạ Long", phanKhu: "Thiên Đường Nhiệt Đới 1", maCan: "TĐ15-13", tcbg: "Giãn xây", loaiHinh: "Liền kề", dtDat: "60 m²", dtxd: "182.9 m²", huong: "Tây", giaFull: "6.25 Tỷ", giaTTS: "CK 8 - 10% thanh toán sớm", giaVay: "HTLS 0% ân hạn nợ gốc", tienIch: "Gần công viên chủ đề, làng ẩm thực 24/7.", quy: "ĐỘC QUYỀN" }
     ];
 
     let currentProject = 'all';
@@ -479,13 +286,13 @@
       }
 
       filtered.forEach((it, idx) => {
-        const isVip = it.quy.includes('ĐỘC QUYỀN') || it.quy.includes('TTĐC');
+        const isVip = (it.quy || '').includes('ĐỘC QUYỀN') || (it.quy || '').includes('TTĐC');
         const card = document.createElement('div');
         card.className = 'card';
         card.innerHTML = `
           <div class="card-top">
             <span class="project-tag">${it.duAn} • ${it.phanKhu}</span>
-            <span class="badge-status ${isVip ? '' : 'badge-normal'}">${it.quy}</span>
+            <span class="badge-status ${isVip ? '' : 'badge-normal'}">${it.quy || 'Đang bán'}</span>
           </div>
           <div class="card-body">
             <div>
@@ -493,7 +300,7 @@
               <div class="sub-info">Bàn giao: <strong style="color:#f3e5ab;">${it.tcbg}</strong> | Hướng: <strong>${it.huong}</strong></div>
               
               <div class="price-box">
-                <div style="font-size:11px; color:#94a3b8; text-transform:uppercase;">Giá gồm VAT & KPBT:</div>
+                <div style="font-size:11px; color:#94a3b8; text-transform:uppercase;">Giá bán:</div>
                 <div class="price-main">${it.giaFull}</div>
                 <div class="price-sub">⚡ ${it.giaTTS}</div>
               </div>
@@ -556,8 +363,52 @@
     function closeModal(e) { if (e.target.id === 'financeModal') document.getElementById('financeModal').style.display = 'none'; }
     function closeModalDirect() { document.getElementById('financeModal').style.display = 'none'; }
 
-    // Chạy render ngay khi tải trang
-    applyFilters();
+    // TỰ ĐỘNG NẠP DỮ LIỆU TỪ GOOGLE SHEETS NẾU ĐÃ DÁN LINK CSV
+    async function loadGoogleSheetsCSV() {
+      if (GOOGLE_SHEET_CSV_URL && GOOGLE_SHEET_CSV_URL.trim().startsWith('http')) {
+        try {
+          const res = await fetch(GOOGLE_SHEET_CSV_URL.trim());
+          const text = await res.text();
+          const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l);
+          
+          if (lines.length >= 3) {
+            let loaded = [];
+            // Bỏ 2 dòng tiêu đề đầu (Bắt đầu từ dòng 3)
+            for (let i = 2; i < lines.length; i++) {
+              const cols = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
+              if (cols.length >= 9) {
+                // Tự động định dạng giá tiền cho đẹp
+                let giaRaw = cols[8] || "";
+                let giaTy = cols[9] || "";
+                let giaHienThi = giaTy ? (giaTy + " Tỷ") : giaRaw;
+
+                loaded.push({
+                  duAn: cols[0] || "Vinhomes",
+                  phanKhu: cols[1] || "Khu Trung Tâm",
+                  maCan: cols[2] || ("Căn " + i),
+                  tcbg: cols[3] || "Thô",
+                  loaiHinh: cols[4] || "Liền kề",
+                  dtDat: (cols[5] ? cols[5] + " m²" : "---"),
+                  dtxd: (cols[6] ? cols[6] + " m²" : "---"),
+                  huong: cols[7] || "Đang cập nhật",
+                  giaFull: giaHienThi,
+                  giaTTS: cols[10] || "Theo CSBH CĐT",
+                  tienIch: cols[11] || "Vị trí đẹp, tiềm năng cao",
+                  quy: cols[12] || "Đang bán",
+                  giaVay: "Liên hệ Hotline/Zalo"
+                });
+              }
+            }
+            if (loaded.length > 0) rawInventory = loaded;
+          }
+        } catch (err) {
+          console.log("Đang dùng dữ liệu nội bộ dự phòng:", err);
+        }
+      }
+      applyFilters();
+    }
+
+    loadGoogleSheetsCSV();
   </script>
 </body>
 </html>
