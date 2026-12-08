@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Hàng & Quỹ Căn Độc Quyền Vinhomes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0f1d;
+      --bg-card: #131c31;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-gradient: linear-gradient(135deg, #d4af37 0%, #aa771c 100%);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --border-card: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; padding-bottom: 95px; }
+
+    header {
+      background: radial-gradient(circle at center, #1b2640 0%, var(--bg-dark) 100%);
+      border-bottom: 1px solid var(--border-card);
+      padding: 35px 20px 25px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border: 1px solid var(--gold-primary);
+      border-radius: 20px;
+      color: var(--gold-light);
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      background: rgba(212, 175, 55, 0.1);
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    header p { color: var(--text-sub); font-size: 13px; max-width: 650px; margin: 0 auto; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
+
+    /* BỘ LỌC ĐA NĂNG */
+    .filter-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .search-bar {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(10, 15, 29, 0.85);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-bar:focus { border-color: var(--gold-primary); }
+
+    .filter-group-title { font-size: 11px; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 6px; }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border-card);
+      background: rgba(10, 15, 29, 0.6);
+      color: var(--text-sub);
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .pill.active, .pill:hover {
+      background: var(--gold-gradient);
+      color: #0a0f1d;
+      border-color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    /* GRID SẢN PHẨM */
+    .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--gold-primary); }
+
+    .card-top {
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .project-tag { font-size: 12px; font-weight: 700; color: var(--gold-light); text-transform: uppercase; }
+    .badge-status {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+      background: #b91c1c;
+      color: #fff;
+    }
+    .badge-normal { background: rgba(212, 175, 55, 0.15); color: var(--gold-light); border: 1px solid var(--border-card); }
+
+    .card-body { padding: 16px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-code { font-size: 18px; font-family: 'Playfair Display', serif; color: #fff; font-weight: 700; }
+    .sub-info { font-size: 12px; color: var(--text-sub); margin-bottom: 12px; }
+
+    .price-box {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .price-main { font-size: 20px; font-weight: 700; color: var(--gold-light); }
+    .price-sub { font-size: 12px; color: #4ade80; margin-top: 2px; }
+
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 12px; color: #cbd5e1; margin-bottom: 14px; }
+    .spec-table td { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .spec-table td:last-child { text-align: right; font-weight: 600; color: #fff; }
+
+    .amenity-box {
+      background: rgba(10, 15, 29, 0.6);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      border-left: 2px solid var(--gold-primary);
+    }
+
+    .card-footer-btns { display: flex; gap: 8px; }
+    .btn-act {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-gold { background: var(--gold-gradient); color: #0a0f1d; border: none; }
+    .btn-zalo { background: #0068ff; color: #fff; border: none; }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(5px); z-index: 1000; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--bg-card); border: 1px solid var(--gold-primary); border-radius: 14px;
+      max-width: 520px; width: 100%; padding: 22px; position: relative; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-close { position: absolute; top: 12px; right: 14px; background: none; border: none; color: var(--text-sub); font-size: 24px; cursor: pointer; }
+
+    /* FOOTER BAR */
+    .foot-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10, 15, 29, 0.95);
+      border-top: 1px solid var(--border-card); backdrop-filter: blur(8px); padding: 10px 16px; display: flex; gap: 10px; z-index: 99;
+    }
+    .btn-foot { flex: 1; text-align: center; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">HỆ THỐNG TRA CỨU ĐA DỰ ÁN</div>
+    <h1>BẢNG HÀNG VINHOMES CHỌN LỌC</h1>
+    <p>Tổng hợp quỹ căn Độc quyền, Suất ngoại giao và bài toán tài chính tối ưu nhất thị trường.</p>
+  </header>
+
+  <div class="container">
+    <div class="filter-panel">
+      <input type="text" id="keywordInput" class="search-bar" placeholder="🔍 Nhập mã căn, tên khu, hướng, khoảng giá (ví dụ: LK, TP-60, Đông, Biển...)" oninput="applyFilters()">
+      
+      <div>
+        <div class="filter-group-title">1. CHỌN DỰ ÁN:</div>
+        <div class="filter-pills" id="projectPills">
+          <button class="pill active" onclick="setProject('all', event)">Tất Cả Dự Án</button>
+          <button class="pill" onclick="setProject('Hạ Long', event)">Vinhomes Hạ Long</button>
+          <button class="pill" onclick="setProject('Hải Vân Bay', event)">Vinhomes Hải Vân Bay</button>
+          <button class="pill" onclick="setProject('Phố Hiến', event)">Phố Hiến Heritage</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="filter-group-title">2. TIÊU CHUẨN BÀN GIAO & LOẠI CĂN:</div>
+        <div class="filter-pills" id="typePills">
+          <button class="pill active" onclick="setType('all', event)">Tất Cả</button>
+          <button class="pill" onclick="setType('giãn xây', event)">Giãn Xây (Vốn Nhẹ)</button>
+          <button class="pill" onclick="setType('thô', event)">Bàn Giao Thô</button>
+          <button class="pill" onclick="setType('hoàn thiện', event)">Hoàn Thiện</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="itemsContainer"></div>
+  </div>
+
+  <div id="financeModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalDirect()">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="foot-bar">
+    <a href="./" class="btn-foot" style="background:rgba(255,255,255,0.1); color:#fff;">🏠 Trang Chủ</a>
+    <a href="https://zalo.me/0865585389" target="_blank" class="btn-foot btn-zalo">💬 Chat Zalo</a>
+    <a href="tel:0865585389" class="btn-foot btn-gold">📞 0865.585.389</a>
+  </div>
+
+  <script>
+    // DỮ LIỆU ĐỒNG BỘ TRỰC TIẾP TỪ 3 BẢNG HÀNG THỰC TẾ
+    let rawInventory = [
+      // 1. Phố Hiến Heritage Collection
+      {
+        duAn: "Phố Hiến Heritage",
+        phanKhu: "Quỹ Chung",
+        maCan: "TP-60",
+        tcbg: "Thô",
+        loaiHinh: "Liền kề",
+        dtDat: "144 m²",
+        dtxd: "427.8 m²",
+        huong: "Đang cập nhật",
+        giaFull: "16.92 Tỷ",
+        giaTTS: "15.55 Tỷ (Tiết kiệm 1.37 tỷ)",
+        giaVay: "17.44 Tỷ (Vay 18T HTLS)",
+        tienIch: "Suất ngoại giao trục chính, xây dựng 427.8m2 sàn rộng rãi.",
+        quy: "TTĐC"
+      },
+      {
+        duAn: "Phố Hiến Heritage",
+        phanKhu: "Quỹ Chung",
+        maCan: "TP-62",
+        tcbg: "Thô",
+        loaiHinh: "Liền kề",
+        dtDat: "135 m²",
+        dtxd: "447.6 m²",
+        huong: "Đang cập nhật",
+        giaFull: "16.03 Tỷ",
+        giaTTS: "14.73 Tỷ (Tiết kiệm 1.3 tỷ)",
+        giaVay: "16.51 Tỷ (Vay 18T HTLS)",
+        tienIch: "Diện tích sàn cực lớn 447.6m², thích hợp ở và làm văn phòng.",
+        quy: "TTĐC"
+      },
+      {
+        duAn: "Phố Hiến Heritage",
+        phanKhu: "Quỹ Chung",
+        maCan: "TC1-54",
+        tcbg: "Thô",
+        loaiHinh: "Liền kề",
+        dtDat: "112 m²",
+        dtxd: "259.5 m²",
+        huong: "Đang cập nhật",
+        giaFull: "9.31 Tỷ",
+        giaTTS: "8.55 Tỷ (Tiết kiệm 760 triệu)",
+        giaVay: "9.60 Tỷ (Vay 18T HTLS)",
+        tienIch: "Liền kề 112m² tài chính dưới 10 tỷ cực hiếm tại dự án.",
+        quy: "TTĐC"
+      },
+      {
+        duAn: "Phố Hiến Heritage",
+        phanKhu: "Quỹ Chung",
+        maCan: "TC3-36",
+        tcbg: "Thô",
+        loaiHinh: "Liền kề",
+        dtDat: "112 m²",
+        dtxd: "259.5 m²",
+        huong: "Đang cập nhật",
+        giaFull: "9.53 Tỷ",
+        giaTTS: "8.75 Tỷ (Tiết kiệm 780 triệu)",
+        giaVay: "9.83 Tỷ (Vay 18T HTLS)",
+        tienIch: "Khu dân cư hiện hữu, pháp lý ký quỹ vào tên trực tiếp.",
+        quy: "Ký Quỹ"
+      },
+
+      // 2. Vinhomes Hải Vân Bay
+      {
+        duAn: "Vinhomes Hải Vân Bay",
+        phanKhu: "Bạch Vân",
+        maCan: "VU-129",
+        tcbg: "Giãn xây 18T",
+        loaiHinh: "Liền kề",
+        dtDat: "63 m²",
+        dtxd: "188.3 m²",
+        huong: "Đông Bắc",
+        giaFull: "5.64 Tỷ",
+        giaTTS: "Vốn ban đầu ~1.1 Tỷ (20%)",
+        giaVay: "HĐMB trực tiếp",
+        tienIch: "Liền kề giá siêu tốt, chính sách giãn xây 18 tháng cực nhẹ vốn.",
+        quy: "HĐMB"
+      },
+      {
+        duAn: "Vinhomes Hải Vân Bay",
+        phanKhu: "Bạch Vân",
+        maCan: "VU1-150",
+        tcbg: "Giãn xây 18T",
+        loaiHinh: "Liền kề",
+        dtDat: "72 m²",
+        dtxd: "224.1 m²",
+        huong: "Tây Nam",
+        giaFull: "6.42 Tỷ",
+        giaTTS: "Vốn ban đầu ~1.28 Tỷ (20%)",
+        giaVay: "HĐMB trực tiếp",
+        tienIch: "Liền kề giá rẻ, mặt tiền rộng, thoáng mát.",
+        quy: "HĐMB"
+      },
+      {
+        duAn: "Vinhomes Hải Vân Bay",
+        phanKhu: "Bạch Vân",
+        maCan: "ĐLHV-208",
+        tcbg: "Thô",
+        loaiHinh: "Liền kề",
+        dtDat: "80 m²",
+        dtxd: "242.8 m²",
+        huong: "Tây Bắc",
+        giaFull: "8.71 Tỷ",
+        giaTTS: "Vốn ban đầu ~1.74 Tỷ (20%)",
+        giaVay: "HĐMB trực tiếp",
+        tienIch: "Nằm trên trục Đại Lộ Hải Vân 25m, gần Vịnh Mây kinh doanh sầm uất.",
+        quy: "HĐMB"
+      },
+      {
+        duAn: "Vinhomes Hải Vân Bay",
+        phanKhu: "Bạch Vân",
+        maCan: "VK7-73",
+        tcbg: "Giãn xây 18T",
+        loaiHinh: "Liền kề góc",
+        dtDat: "95 m²",
+        dtxd: "212.8 m²",
+        huong: "Bắc",
+        giaFull: "11.42 Tỷ",
+        giaTTS: "Vốn ban đầu ~2.28 Tỷ (20%)",
+        giaVay: "HĐMB trực tiếp",
+        tienIch: "Căn liền kề góc tuyệt đẹp, view trực diện Hồ Ngọc Trai.",
+        quy: "HĐMB"
+      },
+      {
+        duAn: "Vinhomes Hải Vân Bay",
+        phanKhu: "Bạch Vân",
+        maCan: "BV15-08",
+        tcbg: "Giãn xây 18T",
+        loaiHinh: "Song lập",
+        dtDat: "140 m²",
+        dtxd: "295.9 m²",
+        huong: "Bắc",
+        giaFull: "10.99 Tỷ",
+        giaTTS: "Vốn ban đầu ~2.2 Tỷ (20%)",
+        giaVay: "HĐMB trực tiếp",
+        tienIch: "Biệt thự song lập 140m² giá chỉ 10.99 tỷ, gần Suối Ngọc Thạch cảnh quan.",
+        quy: "HĐMB"
+      },
+      {
+        duAn: "Vinhomes Hải Vân Bay",
+        phanKhu: "Đảo Ngọc",
+        maCan: "SV5-06",
+        tcbg: "Giãn xây 18T",
+        loaiHinh: "Liền kề",
+        dtDat: "70 m²",
+        dtxd: "192.3 m²",
+        huong: "Tây Nam",
+        giaFull: "17.68 Tỷ",
+        giaTTS: "Vốn ban đầu ~3.5 Tỷ (20%)",
+        giaVay: "HĐMB trực tiếp",
+        tienIch: "Sát biển, gần công viên thế giới Bách Thảo 1.2ha.",
+        quy: "HĐMB"
+      },
+
+      // 3. Vinhomes Global Gate Hạ Long
+      {
+        duAn: "Hạ Long",
+        phanKhu: "Thiên Đường Nhiệt Đới 1",
+        maCan: "TĐ15-13",
+        tcbg: "Giãn xây",
+        loaiHinh: "Liền kề",
+        dtDat: "60 m²",
+        dtxd: "182.9 m²",
+        huong: "Tây",
+        giaFull: "6.25 Tỷ",
+        giaTTS: "CK 8 - 10% thanh toán sớm",
+        giaVay: "HTLS 0% ân hạn nợ gốc",
+        tienIch: "Gần công viên chủ đề, ngay cạnh làng ẩm thực 24/7.",
+        quy: "ĐỘC QUYỀN"
+      },
+      {
+        duAn: "Hạ Long",
+        phanKhu: "Thiên Đường Nhiệt Đới 1-2",
+        maCan: "TĐ56-30",
+        tcbg: "Giãn xây",
+        loaiHinh: "Liền kề",
+        dtDat: "70 m²",
+        dtxd: "237.7 m²",
+        huong: "Đông",
+        giaFull: "7.83 Tỷ",
+        giaTTS: "CK 8 - 10% thanh toán sớm",
+        giaVay: "HTLS 0% ân hạn nợ gốc",
+        tienIch: "Căn hướng Đông gần biển, sát công viên và bể bơi nổi.",
+        quy: "ĐỘC QUYỀN"
+      },
+      {
+        duAn: "Hạ Long",
+        phanKhu: "Vịnh Bình Minh 1",
+        maCan: "BM79-28",
+        tcbg: "Thô",
+        loaiHinh: "Liền kề",
+        dtDat: "60 m²",
+        dtxd: "183.1 m²",
+        huong: "Đông",
+        giaFull: "9.56 Tỷ",
+        giaTTS: "CK sâu khi thanh toán sớm",
+        giaVay: "Hỗ trợ gói vay tối đa",
+        tienIch: "Vị trí sát biển, đón gió Đông Nam mát mẻ quanh năm.",
+        quy: "ĐỘC QUYỀN"
+      }
+    ];
+
+    let currentProject = 'all';
+    let currentType = 'all';
+
+    function setProject(proj, e) {
+      currentProject = proj;
+      document.querySelectorAll('#projectPills .pill').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      applyFilters();
+    }
+
+    function setType(t, e) {
+      currentType = t;
+      document.querySelectorAll('#typePills .pill').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const kw = document.getElementById('keywordInput').value.toLowerCase().trim();
+      const container = document.getElementById('itemsContainer');
+      container.innerHTML = '';
+
+      const filtered = rawInventory.filter(item => {
+        const matchProj = (currentProject === 'all') || item.duAn.toLowerCase().includes(currentProject.toLowerCase());
+        const matchType = (currentType === 'all') || item.tcbg.toLowerCase().includes(currentType.toLowerCase());
+        const searchText = (item.maCan + " " + item.duAn + " " + item.phanKhu + " " + item.huong + " " + item.tienIch + " " + item.giaFull).toLowerCase();
+        const matchKw = (kw === '') || searchText.includes(kw);
+        return matchProj && matchType && matchKw;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="color:var(--text-sub); text-align:center; grid-column:1/-1; padding:30px;">Không tìm thấy căn phù hợp. Quý khách vui lòng liên hệ Zalo 0865.585.389 để kiểm tra giỏ hàng mở rộng.</div>';
+        return;
+      }
+
+      filtered.forEach((it, idx) => {
+        const isVip = it.quy.includes('ĐỘC QUYỀN') || it.quy.includes('TTĐC');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="project-tag">${it.duAn} • ${it.phanKhu}</span>
+            <span class="badge-status ${isVip ? '' : 'badge-normal'}">${it.quy}</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-code">${it.maCan} <span style="font-size:13px; font-weight:normal; color:#94a3b8;">(${it.loaiHinh})</span></div>
+              <div class="sub-info">Bàn giao: <strong style="color:#f3e5ab;">${it.tcbg}</strong> | Hướng: <strong>${it.huong}</strong></div>
+              
+              <div class="price-box">
+                <div style="font-size:11px; color:#94a3b8; text-transform:uppercase;">Giá gồm VAT & KPBT:</div>
+                <div class="price-main">${it.giaFull}</div>
+                <div class="price-sub">⚡ ${it.giaTTS}</div>
+              </div>
+
+              <table class="spec-table">
+                <tr><td>Diện tích đất:</td><td>${it.dtDat}</td></tr>
+                <tr><td>Diện tích sàn XD:</td><td>${it.dtxd}</td></tr>
+              </table>
+
+              <div class="amenity-box">
+                📍 <strong>Đặc điểm:</strong> ${it.tienIch}
+              </div>
+            </div>
+
+            <div class="card-footer-btns">
+              <button class="btn-act btn-gold" onclick="viewFinance(${idx})">📊 Kịch Bản Trả Góp</button>
+              <a href="https://zalo.me/0865585389" target="_blank" class="btn-act btn-zalo">💬 Check Sơ Đồ Căn</a>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function viewFinance(idx) {
+      const it = rawInventory[idx];
+      const modal = document.getElementById('financeModal');
+      const box = document.getElementById('modalBody');
+
+      box.innerHTML = `
+        <div style="font-family:'Playfair Display',serif; font-size:19px; color:var(--gold-light); margin-bottom:6px;">
+          BẢNG TÍNH ĐÒN BẨY: ${it.maCan}
+        </div>
+        <div style="font-size:13px; color:#cbd5e1; margin-bottom:14px;">
+          ${it.duAn} - Phân khu: <strong>${it.phanKhu}</strong>
+        </div>
+
+        <div style="background:rgba(212,175,55,0.08); border-left:3px solid var(--gold-primary); padding:10px 12px; border-radius:6px; margin-bottom:14px; font-size:12px; line-height:1.6;">
+          <strong>Chính sách ưu đãi đang áp dụng:</strong><br>
+          • Tiêu chuẩn bàn giao: <strong>${it.tcbg}</strong><br>
+          • Phương án thanh toán sớm: <strong>${it.giaTTS}</strong><br>
+          • Phương án vay ngân hàng: <strong>${it.giaVay}</strong>
+        </div>
+
+        <table class="spec-table" style="font-size:13px; margin-bottom:18px;">
+          <tr><td>Tổng giá trị căn:</td><td style="color:var(--gold-light); font-size:15px;">${it.giaFull}</td></tr>
+          <tr><td>Diện tích đất / XD:</td><td>${it.dtDat} (Sàn ${it.dtxd})</td></tr>
+          <tr><td>Hướng cửa / Ban công:</td><td>${it.huong}</td></tr>
+          <tr><td>Tình trạng pháp lý:</td><td>${it.quy}</td></tr>
+        </table>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="https://zalo.me/0865585389" target="_blank" class="btn-act btn-gold" style="padding:11px;">Nhận Bảng Tiến Độ Đóng Tiền Chi Tiết (Zalo)</a>
+          <a href="tel:0865585389" class="btn-act btn-zalo" style="padding:11px;">Gọi 0865.585.389 Kiểm Tra Tình Trạng Khóa Căn</a>
+        </div>
+      `;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal(e) { if (e.target.id === 'financeModal') document.getElementById('financeModal').style.display = 'none'; }
+    function closeModalDirect() { document.getElementById('financeModal').style.display = 'none'; }
+
+    // Chạy render ngay khi tải trang
+    applyFilters();
+  </script>
+</body>
+</html>
